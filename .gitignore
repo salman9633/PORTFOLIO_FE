@@ -1,0 +1,40 @@
+# Dependencies and package manager caches
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/install-state.gz
+.pnp.*
+
+# Next.js, TypeScript and local builds
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+/build/
+/dist/
+/.preview-check/
+.turbo/
+.cache/
+
+# Local configuration and deployment
+.env*
+!.env.example
+.vercel/
+
+# Tests, logs and Python preview caches
+coverage/
+playwright-report/
+test-results/
+*.log
+__pycache__/
+*.pyc
+.venv/
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+portfolio-ai-chatbot-plan.md

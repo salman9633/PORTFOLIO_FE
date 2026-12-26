@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" fill="none">
+  <defs>
+    <linearGradient id="trace">
+      <stop stop-color="#ff4655" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#ff4655" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#trace)" stroke-linejoin="round">
+    <path d="M190 332h88l84-84h214"/>
+    <path d="M118 366h162l88-88h208"/>
+    <path d="M232 400h52l92-92h200"/>
+  </g>
+  <g fill="#ff4655" opacity=".75">
+    <circle cx="190" cy="332" r="2.5"/>
+    <circle cx="118" cy="366" r="2.5"/>
+    <circle cx="232" cy="400" r="2.5"/>
+  </g>
+</svg>
