@@ -30,6 +30,13 @@
   --animate-chat-far-arm: chat-far-arm 16s ease-in-out infinite;
   --animate-chat-turn: chat-turn 16s steps(1) infinite;
   --animate-chat-tap: chat-tap 16s ease-in-out infinite;
+  --animate-chat-descent: chat-descent 16s steps(1, end) infinite;
+
+  /* Swap only the arm artwork during the upside-down web descent. */
+  @keyframes chat-descent {
+    0%, 93%, 100% { opacity: var(--free); }
+    81.25% { opacity: var(--holding); }
+  }
 
   @keyframes chat-prompt {
     0%, 31.25%, 100% { opacity: 0; transform: translateY(5px) scale(.94); }

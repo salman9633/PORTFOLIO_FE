@@ -21,12 +21,21 @@ function Character() {
       </g>
       <use href="#guide-art" clipPath="url(#guide-right-leg)" className="origin-[182px_223px] animate-chat-limb [--stride:-38deg] [--tuck:-28deg] [--reach:-18deg]"/>
       <g className="origin-[144px_147px] animate-chat-far-arm">
-        <use href="#guide-art" clipPath="url(#guide-far-arm)"/>
+        <use href="#guide-art" clipPath="url(#guide-far-arm)" className="animate-chat-descent [--free:1] [--holding:0]"/>
       </g>
       <path d="M148 146Q170 123 193 141L198 191Q183 211 140 198Z" fill="#343948" stroke="#1b1728" strokeWidth="3"/>
       <use href="#guide-art" clipPath="url(#guide-core)"/>
       <g className="origin-[194px_146px] animate-chat-near-arm">
-        <use href="#guide-art" clipPath="url(#guide-near-arm)"/>
+        <use href="#guide-art" clipPath="url(#guide-near-arm)" className="animate-chat-descent [--free:1] [--holding:0]"/>
+      </g>
+      {/* In the inverted pose the strand runs between the shoes to both gloves. */}
+      <g className="animate-chat-descent opacity-0 [--free:0] [--holding:1]" stroke="#1b1728" strokeWidth="3" strokeLinejoin="round">
+        <path d="M173 301V185" stroke="white" strokeOpacity=".85" strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>
+        <path fill="#41495a" d="M146 138Q126 137 122 171L126 191L154 215L168 197L146 178L151 151M193 136Q211 134 220 167L218 183L193 201L180 184L199 168L189 150"/>
+        <path fill="#596070" stroke="none" d="M128 173L132 155L143 143L138 172L154 194L130 184ZM199 141L216 167L210 179L191 188L205 169Z"/>
+        <path fill="#bc3344" d="M148 211L163 192L171 199L156 218ZM177 182L187 177L201 196L191 203Z"/>
+        <path fill="#332a40" d="M190 197L176 202Q162 201 162 186L165 178L180 177ZM157 211L168 195L181 196Q187 203 182 218L168 220Z"/>
+        <path fill="none" stroke="#bd4052" strokeWidth="2.5" d="M165 184L178 182M165 191L178 189M171 202L183 203M169 210L182 211"/>
       </g>
     </svg>
   );
@@ -77,9 +86,7 @@ export default function ChatGuide() {
         Do you want to know more about <span className="text-accent">Salman?</span>
       </span>
       <span className="absolute top-0 left-0 h-0 w-full animate-chat-flight">
-        <span className="absolute inset-y-0 left-1/2 w-[1.5px] origin-top -translate-x-1/2 animate-chat-web bg-white/85">
-          <span className="absolute bottom-0 left-1/2 size-3 -translate-x-1/2 translate-y-full rotate-45 border-t border-l border-white/85"/>
-        </span>
+        <span className="absolute inset-y-0 left-1/2 w-[1.5px] origin-top -translate-x-1/2 animate-chat-web bg-white/85"/>
         <span className="absolute top-full left-0 aspect-126/276 w-full animate-chat-jump">
           <span className="absolute inset-0 animate-chat-spin">
             <span className="absolute inset-0 animate-chat-step"><Character/></span>
