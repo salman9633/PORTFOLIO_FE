@@ -8,6 +8,17 @@ Deploy the contents of `out/` at the domain root and configure the static host t
 
 Profile information and performance figures live in `lib/data.ts`. The social preview is `public/social.png`. The contact card is exported from `app/Salman-Faris.vcf/route.ts`.
 
+## Frontend state and API requests
+
+Set `NEXT_PUBLIC_API_URL=http://localhost:8800` in `.env.local` for local backend development. Use the deployed backend origin when building for production. The client appends `/api/` and sends cookies on visitor and chat requests. Without this variable, the GitHub widget is hidden and chat answers questions locally.
+
+- `store/` creates a Redux Toolkit store per provider and exports typed React hooks.
+- `services/api.ts` defines all backend endpoints in one RTK Query API. Add new endpoints here and export their generated hooks. The streamed message mutation parses server-sent events and dispatches text into the chat slice.
+- `features/chat/` contains the chat UI, Redux slice, session logic, and local answers.
+- `features/github/` renders public activity. Shared UI and other portfolio sections remain in `components/`.
+
+GitHub activity refreshes every 15 minutes while the page is focused and on reconnect. Unused results stay in memory for 15 minutes. Chat status is reused for 30 seconds on reopen, with a manual retry. Server history initializes the current session and is discarded from the query cache when unused. Only local chat persists its last 40 messages in browser storage, with a 90-day expiry. The Redux store itself is never persisted.
+
 ## Search visibility
 
 The public homepage includes ProfilePage JSON-LD, and /llms.txt is an optional Markdown guide generated from lib/data.ts. The wildcard robots.txt rule allows search crawlers including OAI-SearchBot. No AI API key or model training is needed for web search.

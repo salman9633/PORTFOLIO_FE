@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useIsPresent } from "framer-motion";
+import { loadWebSound } from "@/services/api";
 
 export default function GuideSound() {
   const [enabled, setEnabled] = useState(false);
@@ -85,10 +86,7 @@ export default function GuideSound() {
       }
     };
 
-    fetch("/web-stretch.wav", { signal: controller.signal }).then(async response => {
-      if (!response.ok) throw new Error("Audio unavailable");
-      return audio.decodeAudioData(await response.arrayBuffer());
-    }).then(clip => {
+    loadWebSound(controller.signal).then(data => audio.decodeAudioData(data)).then(clip => {
       if (controller.signal.aborted) return;
       web = clip;
       schedule();
@@ -115,7 +113,7 @@ export default function GuideSound() {
   const label = failed ? "Sound unavailable. Try again" : enabled ? "Mute character" : "Enable character sound";
   return (
     <button ref={button} type="button" title={label} aria-label={label} aria-pressed={enabled} onClick={toggle}
-      className="grid size-11 place-items-center rounded-lg border border-line bg-[#141117fa] text-muted hover:border-accent aria-pressed:border-accent/50 aria-pressed:text-accent motion-reduce:hidden">
+      className="grid w-[46px] self-stretch place-items-center rounded-lg border border-line bg-[#141117fa] text-muted hover:border-accent aria-pressed:border-accent/50 aria-pressed:text-accent motion-reduce:hidden compact:w-[52px]">
       <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 9h4l5-4v14l-5-4H3z"/>
         {enabled ? <path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/> : <path d="m16 10 5 5m0-5-5 5"/>}

@@ -1,4 +1,5 @@
 import "./globals.css";
+import StoreProvider from "@/store/StoreProvider";
 import { profile } from "@/lib/data";
 
 import { profilePage } from "@/lib/profile-page";
@@ -25,7 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* Browser extensions can add body attributes before React hydrates. */}
       <body suppressHydrationWarning className="bg-page font-sans leading-normal text-ink">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePage).replace(/</g, "\\u003c") }}/>
-        {children}
+        <StoreProvider>{children}</StoreProvider>
       </body>
     </html>
   );

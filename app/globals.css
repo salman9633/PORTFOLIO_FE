@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "./";
 @source "../components";
+@source "../features";
 
 @theme {
   --color-page: #090a0e;
@@ -15,6 +16,12 @@
   --ease-flow: cubic-bezier(.22,1,.36,1);
   --animate-enter: enter .58s var(--ease-flow) backwards;
   --animate-roll: roll 2s infinite;
+  --animate-type-readout: type-readout .85s steps(24, end) both;
+
+  @keyframes type-readout {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
   --animate-booking-pop: booking-pop .32s var(--ease-flow);
   --animate-booking-slide: booking-slide .4s var(--ease-flow);
   /* 60s loop: prompt 0–5, flip 5–6, tap 6–11, exit 11–12,

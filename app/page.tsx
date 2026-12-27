@@ -3,8 +3,11 @@ import { useEffect, useState } from "react";
 import { motion, MotionConfig, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { about, experience, profile, projects, sections, skills } from "@/lib/data";
 import { Availability, ContactTools, CommandPalette } from "@/components/QuickActions";
+import { hasApi } from "@/services/api";
+import GithubActivity from "@/features/github/GithubActivity";
+import HeroActivity from "@/features/github/HeroActivity";
 import Performance from "@/components/Performance";
-import Chat from "@/components/Chat";
+import Chat from "@/features/chat/Chat";
 import { Heading, Stagger, rise, ease } from "@/components/SectionMotion";
 import ActionIcon from "@/components/ActionIcon";
 import Booking from "@/components/Booking";
@@ -158,7 +161,6 @@ export default function Portfolio() {
       <section id="home" className={section + " items-start bg-[radial-gradient(ellipse_at_76%_37%,#1a1b23_0%,#101116_38%,#090a0e_78%)] pt-[max(130px,22svh)] pb-[180px] compact:items-center compact:py-[110px]"}>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_100%_12%,rgb(255_30_58_/_0.15),transparent_55%)] wide:bg-[radial-gradient(ellipse_at_75%_50%,rgb(255_24_48_/_0.14),transparent_47%)]" />
         <div aria-hidden="true" className="circuit-grid pointer-events-none absolute inset-0 opacity-45 wide:opacity-100" />
-        <div aria-hidden="true" className="pointer-events-none absolute top-1/2 right-[3vw] hidden aspect-[600/560] w-[41vw] max-w-[76svh] -translate-y-1/2 bg-[url('/network.svg')] bg-contain bg-center bg-no-repeat wide:block" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[24%] bg-linear-to-b from-page/0 via-page/65 via-60% to-page to-95% compact:h-[32%]" />
         <div className="relative w-full">
           <Availability/>
@@ -182,8 +184,8 @@ export default function Portfolio() {
               </span>
             </span>
           </h1>
-          <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.25, duration: .7, ease }} className="mb-3 text-lg font-bold tracking-tight text-ink compact:text-2xl">{profile.role}, backend first</motion.p>
-          <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4, duration: .7, ease }} className="max-w-[21em] text-[17px] leading-[1.55] tracking-[-.018em] text-muted compact:max-w-[22em] compact:text-[clamp(19px,1.53vw,28px)] wide:max-w-[min(25em,44vw)]">{profile.intro}</motion.p>
+          <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.25, duration: .7, ease }} className="mb-3 text-lg font-bold tracking-tight text-ink compact:text-2xl">Building systems that scale.</motion.p>
+          <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4, duration: .7, ease }} className="max-w-[21em] text-[17px] leading-[1.55] tracking-[-.018em] text-muted compact:max-w-[22em] compact:text-[clamp(19px,1.53vw,28px)] wide:max-w-[min(25em,44vw)]">I&apos;m a backend-focused full-stack developer who turns complex business requirements into reliable APIs, efficient data pipelines, and scalable software architectures.</motion.p>
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.55, duration: .7, ease }} className={actions + " flex-wrap wide:max-w-[48vw]"}>
             <a className="group flex h-[46px] items-center justify-center gap-2 rounded-lg bg-accent px-3.5 text-sm font-bold text-page shadow-[0_6px_30px_#ff22332b] hover:bg-[#ff6974] hover:text-page motion-safe:hover:-translate-y-[3px] max-[390px]:w-full compact:h-[54px] compact:gap-5 compact:px-[27px] compact:text-base" href="#projects">View projects <ActionIcon action="projects" className="size-5"/></a>
             <a className={outline + " h-[46px] px-3.5 text-sm max-[390px]:w-full compact:h-[54px] compact:px-[23px] compact:text-[15px] [&_svg]:w-4 [&_svg]:text-accent"} href="/Salman-Faris-Resume.pdf" download>
@@ -194,6 +196,7 @@ export default function Portfolio() {
             </a>
             <div className="flex gap-3 max-[1100px]:mt-1.5 max-[1100px]:w-full"><Socials/></div>
           </motion.div>
+          <HeroActivity/>
         </div>
         <a href="#about" className="absolute bottom-8 flex items-center gap-2 font-mono text-[9px] font-medium uppercase tracking-[.12em] text-[#afafb2] compact:bottom-[5.4vh] compact:gap-[13px] compact:text-[11px]">
           <i className="flex h-[30px] w-[19px] justify-center rounded-full border-[1.5px] border-[#aaa] pt-1.5 before:h-1.5 before:w-[3px] before:animate-roll before:rounded-full before:bg-accent"/>Scroll to explore</a>
@@ -249,6 +252,7 @@ export default function Portfolio() {
               {p.links && <div>{p.links.map(l=><a className={linkMotion + " mt-5 mr-3 inline-flex items-center gap-1 text-sm [&_svg]:w-4 [&_svg]:text-accent"} key={l.href} href={l.href}>{l.label} <Arrow/></a>)}</div>}
             </motion.article>)}
           </Stagger>}
+          {s.id==="projects" && <GithubActivity/>}
           {s.id==="contact" && <Stagger amount={.4} className="w-fit max-w-full">
               <div className={eyebrow}>0{i+1} / {s.label}</div>
               <Booking/>
@@ -265,6 +269,7 @@ export default function Portfolio() {
                 </a>
                 <a className="whitespace-nowrap compact:ml-5" href="#home">Back to top ↑</a>
               </motion.div>
+              {hasApi && <p className="mt-4 text-xs leading-relaxed text-muted">This site uses a visitor cookie and records your IP address and approximate location for visit analytics. Contact details shared in chat are linked to your visit.</p>}
           </Stagger>}
         </div>
       </section>)}

@@ -45,11 +45,13 @@ export default function ChatGuide() {
   const guide = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const base = guide.current;
+    const controls = base?.closest("button")?.parentElement;
     const link = document.querySelector('header a[href="#contact"]');
-    if (!base || !link) return;
+    if (!base || !link || !controls) return;
     const align = () => {
       const start = link.getBoundingClientRect();
       const end = base.getBoundingClientRect();
+      base.style.setProperty("--callout-width", (end.left - controls.getBoundingClientRect().left - 10) + "px");
       base.style.setProperty("--web-x", (start.left + start.width / 2 - end.left - end.width / 2) + "px");
       const distance = Math.max(0, end.top - start.bottom);
       base.style.setProperty("--web-start", -distance + "px");
@@ -59,6 +61,7 @@ export default function ChatGuide() {
     const observer = new ResizeObserver(align);
     observer.observe(link);
     observer.observe(base);
+    observer.observe(controls);
     // A remounted SVG can start later than the flight already in progress.
     const syncPose = () => {
       const parts = base.getAnimations({ subtree: true }).filter(
@@ -82,7 +85,7 @@ export default function ChatGuide() {
 
   return (
     <span ref={guide} aria-hidden="true" className="pointer-events-none absolute right-3 bottom-full aspect-126/276 h-[clamp(68px,11dvh,104px)] select-none motion-reduce:hidden compact:right-5">
-      <span className="absolute right-[calc(100%+10px)] bottom-[max(16px,30%)] w-max max-w-[min(180px,65vw)] animate-chat-prompt rounded-xl border border-accent/40 bg-[#171820] px-3 py-2 text-left text-[13px] leading-snug text-ink shadow-lg after:absolute after:top-1/2 after:-right-[5px] after:size-2 after:-translate-y-1/2 after:rotate-45 after:border-t after:border-r after:border-accent/40 after:bg-[#171820]">
+      <span className="absolute right-[calc(100%+10px)] bottom-[max(16px,30%)] w-[var(--callout-width,180px)] animate-chat-prompt rounded-xl border border-accent/40 bg-[#171820] px-3 py-2 text-left text-[13px] leading-snug text-ink shadow-lg after:absolute after:top-1/2 after:-right-[5px] after:size-2 after:-translate-y-1/2 after:rotate-45 after:border-t after:border-r after:border-accent/40 after:bg-[#171820]">
         Do you want to know more about <span className="text-accent">Salman?</span>
       </span>
       <span className="absolute top-0 left-0 h-0 w-full animate-chat-flight">
