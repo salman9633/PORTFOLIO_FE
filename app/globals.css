@@ -17,111 +17,111 @@
   --animate-roll: roll 2s infinite;
   --animate-booking-pop: booking-pop .32s var(--ease-flow);
   --animate-booking-slide: booking-slide .4s var(--ease-flow);
-  /* 16s loop: prompt 0–5, flip 5–6, tap 6–11, exit 11–12,
-     offscreen 12–13, web descent and landing 13–16. */
-  --animate-chat-prompt: chat-prompt 16s ease-in-out infinite;
-  --animate-chat-flight: chat-flight 16s ease-in-out infinite;
-  --animate-chat-jump: chat-jump 16s ease-in-out infinite;
-  --animate-chat-web: chat-web 16s ease-in-out infinite;
-  --animate-chat-spin: chat-spin 16s linear infinite;
-  --animate-chat-step: chat-step 16s ease-in-out infinite;
-  --animate-chat-limb: chat-limb 16s ease-in-out infinite;
-  --animate-chat-near-arm: chat-near-arm 16s ease-in-out infinite;
-  --animate-chat-far-arm: chat-far-arm 16s ease-in-out infinite;
-  --animate-chat-turn: chat-turn 16s steps(1) infinite;
-  --animate-chat-tap: chat-tap 16s ease-in-out infinite;
-  --animate-chat-descent: chat-descent 16s steps(1, end) infinite;
+  /* 60s loop: prompt 0–5, flip 5–6, tap 6–11, exit 11–12,
+     offscreen 12 to 57, web descent and landing 57 to 60. */
+  --animate-chat-prompt: chat-prompt 60s ease-in-out infinite;
+  --animate-chat-flight: chat-flight 60s ease-in-out infinite;
+  --animate-chat-jump: chat-jump 60s ease-in-out infinite;
+  --animate-chat-web: chat-web 60s ease-in-out infinite;
+  --animate-chat-spin: chat-spin 60s linear infinite;
+  --animate-chat-step: chat-step 60s ease-in-out infinite;
+  --animate-chat-limb: chat-limb 60s ease-in-out infinite;
+  --animate-chat-near-arm: chat-near-arm 60s ease-in-out infinite;
+  --animate-chat-far-arm: chat-far-arm 60s ease-in-out infinite;
+  --animate-chat-turn: chat-turn 60s steps(1) infinite;
+  --animate-chat-tap: chat-tap 60s ease-in-out infinite;
+  --animate-chat-descent: chat-descent 60s steps(1, end) infinite;
 
   /* Swap only the arm artwork during the upside-down web descent. */
   @keyframes chat-descent {
-    0%, 93%, 100% { opacity: var(--free); }
-    81.25% { opacity: var(--holding); }
+    0%, 98.13333%, 100% { opacity: var(--free); }
+    95% { opacity: var(--holding); }
   }
 
   @keyframes chat-prompt {
-    0%, 31.25%, 100% { opacity: 0; transform: translateY(5px) scale(.94); }
-    1.5%, 30% { opacity: 1; transform: none; }
+    0%, 8.33333%, 100% { opacity: 0; transform: translateY(5px) scale(.94); }
+    0.4%, 8% { opacity: 1; transform: none; }
   }
   @keyframes chat-step {
-    0%, 69%, 70%, 71%, 72%, 73%, 74%, 75%, 100% { transform: translateY(0); }
-    69.5%, 70.5%, 71.5%, 72.5%, 73.5%, 74.5% { transform: translateY(-7%); }
+    0%, 18.4%, 18.66667%, 18.93333%, 19.2%, 19.46667%, 19.73333%, 20%, 100% { transform: translateY(0); }
+    18.53333%, 18.8%, 19.06667%, 19.33333%, 19.6%, 19.86667% { transform: translateY(-7%); }
   }
   @keyframes chat-turn {
-    0%, 78%, 100% { transform: scaleX(1); }
-    68.75% { transform: scaleX(-1); }
+    0%, 94.13333%, 100% { transform: scaleX(1); }
+    18.33333% { transform: scaleX(-1); }
   }
   @keyframes chat-tap {
-    0%, 38%, 43%, 48%, 53%, 58%, 63%, 68%, 100% { transform: rotate(0); }
-    40.5%, 45.5%, 50.5%, 55.5%, 60.5%, 65.5% { transform: rotate(21deg); }
+    0%, 10.13333%, 11.46667%, 12.8%, 14.13333%, 15.46667%, 16.8%, 18.13333%, 100% { transform: rotate(0); }
+    10.8%, 12.13333%, 13.46667%, 14.8%, 16.13333%, 17.46667% { transform: rotate(21deg); }
   }
   /* Hold the shoulders still until liftoff, reach, tuck, then open for landing.
      The run alternates opposite the legs on each 160ms stride. */
   @keyframes chat-near-arm {
-    0%, 32%, 37%, 68.75%, 75%, 93%, 100% { transform: rotate(0deg); }
-    33%, 94.5% { transform: rotate(-108deg); }
-    34.5%, 96.3% { transform: rotate(56deg); }
-    36%, 98% { transform: rotate(-78deg); }
-    69.5%, 71.5%, 73.5% { transform: rotate(58deg); }
-    70.5%, 72.5%, 74.5% { transform: rotate(-70deg); }
+    0%, 8.53333%, 9.86667%, 18.33333%, 20%, 98.13333%, 100% { transform: rotate(0deg); }
+    8.8%, 98.53333% { transform: rotate(-108deg); }
+    9.2%, 99.01333% { transform: rotate(56deg); }
+    9.6%, 99.46667% { transform: rotate(-78deg); }
+    18.53333%, 19.06667%, 19.6% { transform: rotate(58deg); }
+    18.8%, 19.33333%, 19.86667% { transform: rotate(-70deg); }
   }
   @keyframes chat-far-arm {
-    0%, 32%, 37%, 68.75%, 75%, 93%, 100% { transform: rotate(0deg); }
-    33%, 94.5% { transform: rotate(114deg); }
-    34.5%, 96.3% { transform: rotate(18deg); }
-    36%, 98% { transform: rotate(84deg); }
-    69.5%, 71.5%, 73.5% { transform: rotate(-48deg); }
-    70.5%, 72.5%, 74.5% { transform: rotate(78deg); }
+    0%, 8.53333%, 9.86667%, 18.33333%, 20%, 98.13333%, 100% { transform: rotate(0deg); }
+    8.8%, 98.53333% { transform: rotate(114deg); }
+    9.2%, 99.01333% { transform: rotate(18deg); }
+    9.6%, 99.46667% { transform: rotate(84deg); }
+    18.53333%, 19.06667%, 19.6% { transform: rotate(-48deg); }
+    18.8%, 19.33333%, 19.86667% { transform: rotate(78deg); }
   }
   @keyframes chat-limb {
-    0%, 31.25%, 37.5%, 68.75%, 75%, 93%, 100% { transform: rotate(0deg); }
-    32%, 36.7%, 99% { transform: rotate(calc(var(--reach) * .32)); }
-    32.9%, 36%, 94.5%, 98% { transform: rotate(var(--reach)); }
-    34%, 35.1%, 96.3% { transform: rotate(var(--tuck)); }
-    69.5%, 71.5%, 73.5% { transform: rotate(var(--stride)); }
-    70.5%, 72.5%, 74.5% { transform: rotate(calc(-1 * var(--stride))); }
+    0%, 8.33333%, 10%, 18.33333%, 20%, 98.13333%, 100% { transform: rotate(0deg); }
+    8.53333%, 9.78667%, 99.73333% { transform: rotate(calc(var(--reach) * .32)); }
+    8.77333%, 9.6%, 98.53333%, 99.46667% { transform: rotate(var(--reach)); }
+    9.06667%, 9.36%, 99.01333% { transform: rotate(var(--tuck)); }
+    18.53333%, 19.06667%, 19.6% { transform: rotate(var(--stride)); }
+    18.8%, 19.33333%, 19.86667% { transform: rotate(calc(-1 * var(--stride))); }
   }
   @keyframes chat-web {
-    0%, 81.25%, 94.8%, 100% { transform: scaleY(0); }
-    82.5%, 93% { transform: scaleY(1); }
+    0%, 95%, 98.61333%, 100% { transform: scaleY(0); }
+    95.33333%, 98.13333% { transform: scaleY(1); }
   }
   /* Keep angular speed independent of the jump's rise and fall. */
   @keyframes chat-spin {
-    0%, 31.25%, 100% { transform: rotate(0deg); }
-    32% { transform: rotate(9deg) scale(1.06,.86); }
-    33% { transform: rotate(-34deg) scale(.98,1.03); }
-    34.5% { transform: rotate(-180deg) scale(.92,.84); }
-    36% { transform: rotate(-331deg); }
-    36.8% { transform: rotate(-365deg) scale(1.08,.84); }
-    37.5%, 68.75% { transform: rotate(-360deg); }
-    69.5%, 75% { transform: rotate(-344deg); }
-    81.25%, 93% { transform: rotate(-180deg); }
-    94.5% { transform: rotate(-145deg); }
-    96.5% { transform: rotate(-42deg); }
-    98.5% { transform: rotate(0deg); }
-    99% { transform: rotate(5deg) scale(1.06,.84); }
+    0%, 8.33333%, 100% { transform: rotate(0deg); }
+    8.53333% { transform: rotate(9deg) scale(1.06,.86); }
+    8.8% { transform: rotate(-34deg) scale(.98,1.03); }
+    9.2% { transform: rotate(-180deg) scale(.92,.84); }
+    9.6% { transform: rotate(-331deg); }
+    9.81333% { transform: rotate(-365deg) scale(1.08,.84); }
+    10%, 18.33333% { transform: rotate(-360deg); }
+    18.53333%, 20% { transform: rotate(-344deg); }
+    95%, 98.13333% { transform: rotate(-180deg); }
+    98.53333% { transform: rotate(-145deg); }
+    99.06667% { transform: rotate(-42deg); }
+    99.6% { transform: rotate(0deg); }
+    99.73333% { transform: rotate(5deg) scale(1.06,.84); }
   }
   /* The character sits at the bottom of the web. Only its length changes
      during descent, so the two cannot drift apart on separate timelines. */
   @keyframes chat-flight {
-    0%, 73.5% { top: 0; left: 0; height: 0; opacity: 1; }
-    75% { top: 0; left: 0; height: 0; opacity: 0; }
-    81.25%, 82.5%, 92%, 93% { top: var(--web-start); left: var(--web-x); }
-    81.25% { opacity: 0; }
-    82.5% { height: 0; opacity: 1; }
-    92%, 93% { height: var(--drop); }
-    93% { animation-timing-function: cubic-bezier(.4,0,.7,.35); }
-    98.5%, 100% { top: 0; left: 0; height: 0; opacity: 1; }
+    0%, 19.6% { top: 0; left: 0; height: 0; opacity: 1; }
+    20% { top: 0; left: 0; height: 0; opacity: 0; }
+    95%, 95.33333%, 97.86667%, 98.13333% { top: var(--web-start); left: var(--web-x); }
+    95% { opacity: 0; }
+    95.33333% { height: 0; opacity: 1; }
+    97.86667%, 98.13333% { height: var(--drop); }
+    98.13333% { animation-timing-function: cubic-bezier(.4,0,.7,.35); }
+    99.6%, 100% { top: 0; left: 0; height: 0; opacity: 1; }
   }
   @keyframes chat-jump {
-    0%, 31.25%, 37.5%, 68.75%, 100% { transform: translateY(0); }
-    32% { transform: translateY(7%); animation-timing-function: cubic-bezier(.3,.65,.6,1); }
-    34.4% { transform: translateY(-123%); animation-timing-function: cubic-bezier(.4,0,.7,.35); }
-    36.8%, 99% { transform: translateY(8%); }
-    69% { transform: translateX(-12%); animation-timing-function: linear; }
-    75% { transform: translateX(calc(4vw + 58px)); }
-    81.25%, 93% { transform: translate(0,0); animation-timing-function: ease-out; }
-    95% { transform: translate(-105%,-56%); }
-    98.5% { transform: translateY(0); }
+    0%, 8.33333%, 10%, 18.33333%, 100% { transform: translateY(0); }
+    8.53333% { transform: translateY(7%); animation-timing-function: cubic-bezier(.3,.65,.6,1); }
+    9.17333% { transform: translateY(-123%); animation-timing-function: cubic-bezier(.4,0,.7,.35); }
+    9.81333%, 99.73333% { transform: translateY(8%); }
+    18.4% { transform: translateX(-12%); animation-timing-function: linear; }
+    20% { transform: translateX(calc(4vw + 58px)); }
+    95%, 98.13333% { transform: translate(0,0); animation-timing-function: ease-out; }
+    98.66667% { transform: translate(-105%,-56%); }
+    99.6% { transform: translateY(0); }
   }
 
   @keyframes booking-pop {

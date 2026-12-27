@@ -75,11 +75,13 @@ export default function GuideSound() {
         question = line;
         speech.speak(line);
       }
-      if (web && (.93 - phase) * seconds >= web.duration) {
+      // The web extends 2.8 seconds before landing and releases 1.12 seconds before it.
+      const remaining = (1 - phase) * seconds;
+      if (web && remaining - 1.12 >= web.duration) {
         source = audio.createBufferSource();
         source.buffer = web;
         source.connect(audio.destination);
-        source.start(audio.currentTime + Math.max(0, .825 - phase) * seconds);
+        source.start(audio.currentTime + Math.max(0, remaining - 2.8));
       }
     };
 
