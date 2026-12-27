@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import ChatGuide from "./ChatGuide";
+import GuideSound from "./GuideSound";
 import { profile, pixelMindResults, experience, projects, about, skills } from "@/lib/data";
 
 type Message = { role: "user" | "assistant"; content: string };
@@ -128,12 +129,15 @@ export default function Chat(){
     <form className="flex items-center gap-2.5" onSubmit={e=>{e.preventDefault();send(e.currentTarget.question.value);e.currentTarget.reset()}}><input className={control} name="question" aria-label="Question" placeholder="Ask about Salman…" required maxLength={500}/><button className={submit} disabled={busy}>Send</button></form>
     {!api&&<button className={option} onClick={()=>{start(false);setMessages([]);setName("");localStorage.removeItem(key)}}>Clear chat</button>}</>}
     <p className="text-xs">{api?"Chats are stored to improve this experience.":"Answers use local portfolio data. Chats stay in this browser."}</p>
-  </motion.aside>:<motion.button key="launcher" ref={toggle} className="fixed right-[4vw] bottom-6 z-6 flex h-[45px] items-center justify-center gap-[13px] rounded-lg border border-accent/40 bg-[#141117fa] px-4 text-sm font-semibold shadow-[0_5px_30px_#0005] hover:border-accent motion-safe:hover:-translate-y-[3px] compact:bottom-[4.4vh] compact:h-[51px] compact:px-[23px] compact:text-[15px] [&_svg]:fill-accent"
+  </motion.aside>:<motion.div key="launcher" className="fixed right-[4vw] bottom-6 z-6 flex items-center gap-2 compact:bottom-[4.4vh]"
     initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0,pointerEvents:"none"}}
-    transition={{duration:.16}} onClick={()=>{setOpen(true);status()}}>
+    transition={{duration:.16}}>
+    <GuideSound/>
+    <button ref={toggle} className="relative flex h-[45px] items-center justify-center gap-[13px] rounded-lg border border-accent/40 bg-[#141117fa] px-4 text-sm font-semibold shadow-[0_5px_30px_#0005] hover:border-accent motion-safe:hover:-translate-y-[3px] compact:h-[51px] compact:px-[23px] compact:text-[15px] [&_svg]:fill-accent" onClick={()=>{setOpen(true);status()}}>
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden><path d="M10 2Q11 11 20 12Q11 13 10 22Q9 13 0 12Q9 11 10 2M19 0Q19.5 4.5 24 5Q19.5 5.5 19 10Q18.5 5.5 14 5Q18.5 4.5 19 0"/></svg>
     {api?"Ask AI":"Ask about me"}
     <ChatGuide/>
-  </motion.button>}
+    </button>
+  </motion.div>}
   </AnimatePresence>
 }
