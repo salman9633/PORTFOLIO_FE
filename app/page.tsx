@@ -172,7 +172,8 @@ export default function Portfolio() {
               <span aria-hidden="true" className="block overflow-hidden whitespace-nowrap pr-[.07em]">
                 {Array.from(profile.name + ".").map((letter, index) => (
                   <motion.span key={index}
-                    className={letter === "." ? "inline-block text-accent transition-colors duration-300 group-hover:text-ink" : "inline-block"}
+                    data-letter={letter}
+                    className={letter === "." ? "inline-block text-accent transition-colors duration-300 group-hover:text-ink" : "name-web relative inline-block"}
                     initial={{ y: "115%" }} animate={{ y: 0 }}
                     transition={{ delay: .35 + index * .045, duration: .8, ease }}>
                     {letter === " " ? "\u00a0" : letter}

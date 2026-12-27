@@ -164,6 +164,25 @@
   mask-image: radial-gradient(ellipse at 75% 45%, black, transparent 76%);
 }
 
+/* Clip the strands and moving points to the same glyph as the entrance animation. */
+@utility name-web {
+  --web-offset: 0em;
+  &:nth-child(3n + 2) { --web-offset: -.43em; }
+  &:nth-child(3n) { --web-offset: -.87em; }
+  &::after {
+    @apply pointer-events-none absolute inset-y-0 left-0 w-max bg-clip-text pr-[.1em] text-transparent opacity-65 transition-[background-position,opacity] duration-700 ease-flow content-[attr(data-letter)];
+    background-image: url("/letter-web.svg");
+    background-size: 1.35em 1.02em;
+    background-position: var(--web-offset) 0;
+  }
+  .group:hover &::after {
+    @apply opacity-100;
+    @media (prefers-reduced-motion: no-preference) {
+      background-position: calc(var(--web-offset) + .16em) -.08em;
+    }
+  }
+}
+
 @layer base {
   html:has(dialog[open]) {
     @apply overflow-hidden;
