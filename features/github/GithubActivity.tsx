@@ -12,7 +12,7 @@ export default function GithubActivity() {
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-lg font-bold">GitHub activity</h3>
         <a href={profile.github} className="font-mono text-sm text-accent hover:underline">
-          {activity?.stale && "Cached / "}View GitHub &nearr;
+          {activity?.stale && "Cached / "}View GitHub <span aria-hidden={true}>↗</span>
         </a>
       </div>
       {activity ? (
