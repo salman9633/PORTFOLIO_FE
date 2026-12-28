@@ -14,7 +14,7 @@ type Activity = {
   stale: boolean;
 };
 
-const origin = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
+const origin = (process.env.NEXT_PUBLIC_API_URL ?? "https://salmanfarisdevportfolio-api.onrender.com").replace(/\/+$/, "");
 export const hasApi = Boolean(origin);
 const baseUrl = (origin || "") + "/api/";
 export const githubCacheSeconds = 15 * 60;
