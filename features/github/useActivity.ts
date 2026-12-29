@@ -1,4 +1,5 @@
-import { githubCacheSeconds, hasApi, useGetGithubActivityQuery } from "@/services/api";
+import { useEffect } from "react";
+import { type PersonalFeed, githubCacheSeconds, hasApi, useGetGithubActivityQuery } from "@/services/api";
 
 const numbers = new Intl.NumberFormat("en-US");
 const relative = new Intl.RelativeTimeFormat("en");
@@ -13,13 +14,23 @@ function elapsed(date: string) {
 }
 
 export function useActivity() {
-  const { data: activity, error, isError } = useGetGithubActivityQuery(undefined, {
+  const { data: activity, error, isError, isFetching, refetch } = useGetGithubActivityQuery(undefined, {
     skip: !hasApi,
     refetchOnMountOrArgChange: githubCacheSeconds,
     pollingInterval: githubCacheSeconds * 1000,
     skipPollingIfUnfocused: true,
     refetchOnReconnect: true,
   });
+  // A new backend may need a few seconds to populate its first activity snapshot.
+  useEffect(() => {
+    if (!activity?.refreshing || isFetching || isError) return;
+    const timer = window.setTimeout(() => { void refetch(); }, 3000);
+    return () => window.clearTimeout(timer);
+  }, [activity?.refreshing, isFetching, isError, refetch]);
+  return { activity, error, isError, rows: personalRows(activity) };
+}
+
+export function personalRows(activity?: PersonalFeed) {
   const count = (value?: number | null) => value == null ? null : numbers.format(value);
   const rows: [string, string | null | undefined][] = [
     ["Last commit", activity?.lastCommit && elapsed(activity.lastCommit)],
@@ -33,5 +44,5 @@ export function useActivity() {
   if (activity?.starsEarned != null && activity.starsEarned > 15) {
     rows.push(["Stars earned", count(activity.starsEarned)]);
   }
-  return { activity, error, isError, rows };
+  return rows;
 }

@@ -1,17 +1,38 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { chatActions, type Message } from "@/features/chat/chatSlice";
 
-type Activity = {
+export type CalendarFeed = {
+  calendar: Record<string, number> | null;
+  contributions: number | null;
+  profileUrl: string;
+  fetchedAt: string;
   username: string;
+  avatarUrl?: string;
+  currentYearContributions: number | null;
+  stale: boolean;
+};
+
+export type CompanyFeed = CalendarFeed & {
+  lastContributionDate: string | null;
+  memberProjects: number | null;
+  mergeRequestsCreated: number | null;
+  mergeRequestsMerged: number | null;
+  topLanguage?: string | null;
+};
+
+export type PersonalFeed = CalendarFeed & {
   lastCommit: string | null;
   activeRepo: string | null;
   topLanguage: string | null;
   publicRepositories: number | null;
-  contributions: number | null;
-  currentYearContributions: number | null;
   totalContributions: number | null;
   starsEarned: number | null;
-  stale: boolean;
+};
+
+type Activity = PersonalFeed & {
+  refreshing?: boolean;
+  personal?: PersonalFeed | null;
+  company?: CompanyFeed | null;
 };
 
 const origin = (process.env.NEXT_PUBLIC_API_URL ?? "https://salmanfarisdevportfolio-api.onrender.com").replace(/\/+$/, "");

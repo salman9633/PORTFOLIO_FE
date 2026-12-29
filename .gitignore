@@ -9,6 +9,7 @@ node_modules/
 
 # Next.js, TypeScript and local builds
 .next/
+.next-dev/
 out/
 next-env.d.ts
 *.tsbuildinfo
