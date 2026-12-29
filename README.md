@@ -10,7 +10,9 @@ Profile information and performance figures live in `lib/data.ts`. The social pr
 
 ## Frontend state and API requests
 
-Set `NEXT_PUBLIC_API_URL=http://localhost:8800` in `.env.local` for local backend development. The default backend is https://salmanfarisdevportfolio-api.onrender.com. The client appends `/api/` and sends cookies on visitor and chat requests. With an explicitly empty NEXT_PUBLIC_API_URL, the GitHub widget is hidden and chat answers questions locally.
+The activity widget stores public GitHub and GitLab fields and the portfolio summary in IndexedDB for one hour. Calendar and authenticated project totals come from the backend. Previously saved data can be marked cached during an outage for up to seven hours from fetch. No access token is required in the frontend.
+
+Set `NEXT_PUBLIC_API_URL=http://localhost:8800` in `.env.local` for local backend development. The default backend is https://salmanfarisdevportfolio-api.onrender.com. The client appends `/api/` and sends cookies on visitor and chat requests. With an explicitly empty NEXT_PUBLIC_API_URL, the activity widget uses only anonymous public APIs and chat answers questions locally.
 
 - `store/` creates a Redux Toolkit store per provider and exports typed React hooks.
 - `services/api.ts` defines all backend endpoints in one RTK Query API. Add new endpoints here and export their generated hooks. The streamed message mutation parses server-sent events and dispatches text into the chat slice.

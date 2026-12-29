@@ -16,6 +16,7 @@ export const profile = {
   phone: "+91 9633081317",
   linkedin: "https://www.linkedin.com/in/salman-faris-dev",
   github: "https://github.com/salman9633",
+  gitlab: "https://gitlab.com/salmanfaris9633",
   calendly: "https://calendly.com/salmanvaipees913/30min",
 };
 

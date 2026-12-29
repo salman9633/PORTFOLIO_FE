@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 import { profile } from "@/lib/data";
 import { experienceYears } from "@/lib/experience";
-import { hasApi } from "@/services/api";
+
 import { useActivity } from "./useActivity";
 
 const clock = new Intl.DateTimeFormat("en-US", {
@@ -23,7 +23,7 @@ export default function HeroActivity() {
   const visible = useInView(panel);
   const [tick, setTick] = useState(0);
   const [now, setNow] = useState<Date>();
-  const { activity, rows, isError } = useActivity();
+  const { activity, rows } = useActivity();
 
   useEffect(() => {
     if (!visible) return;
@@ -43,10 +43,8 @@ export default function HeroActivity() {
   ];
   if (now) {
     facts.push(["Years of experience", experienceYears(now) + "+"]);
-    if (hasApi) {
-      const status = activity?.stale || (activity && isError) ? "Cached"
-        : isError ? "Offline" : activity ? "Online" : "Connecting";
-      facts.push(["GitHub activity", status]);
+    if (activity.personal.publicRepositories != null || activity.personal.lastCommit) {
+      facts.push(["GitHub activity", activity.personal.stale ? "Cached" : "Online"]);
     }
     facts.push(["Local time", clock.format(now)]);
     for (const [label, value] of rows) {

@@ -8,6 +8,7 @@ export type CalendarFeed = {
   fetchedAt: string;
   username: string;
   avatarUrl?: string;
+  name?: string;
   currentYearContributions: number | null;
   stale: boolean;
 };
@@ -29,7 +30,7 @@ export type PersonalFeed = CalendarFeed & {
   starsEarned: number | null;
 };
 
-type Activity = PersonalFeed & {
+export type Activity = PersonalFeed & {
   refreshing?: boolean;
   personal?: PersonalFeed | null;
   company?: CompanyFeed | null;
@@ -137,7 +138,7 @@ export const portfolioApi = createApi({
 });
 
 export const {
-  useGetGithubActivityQuery, useGetChatStatusQuery, useStartChatMutation, useSendMessageMutation,
+  useGetGithubActivityQuery, useLazyGetGithubActivityQuery, useGetChatStatusQuery, useStartChatMutation, useSendMessageMutation,
 } = portfolioApi;
 
 // Static asset, cached by the browser. Audio buffers must stay outside Redux.

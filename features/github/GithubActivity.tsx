@@ -1,10 +1,10 @@
 ﻿"use client";
 
 import { useState } from "react";
-import { apiError, hasApi, type CompanyFeed } from "@/services/api";
+import { type CompanyFeed } from "@/services/api";
 import { profile } from "@/lib/data";
 import ActivityCalendar from "./ActivityCalendar";
-import { personalRows, useActivity } from "./useActivity";
+import { useActivity } from "./useActivity";
 
 type Row = [string, string | number | null | undefined];
 
@@ -42,15 +42,15 @@ function highlights(calendar: Record<string, number>): Row[] {
 }
 
 export default function GithubActivity() {
-  const { activity, error, isError } = useActivity();
+  const { activity, rows: personalStats } = useActivity();
   const [companySelected, setCompanySelected] = useState(false);
   const [expanded, setExpanded] = useState(false);
-  if (!hasApi) return null;
 
-  const personal = activity?.personal === null ? undefined : activity?.personal ?? activity;
-  const company = companySelected ? activity?.company : null;
-  const feed = companySelected ? company : personal;
-  const rows = company ? companyRows(company) : personalRows(personal);
+
+  const personal = activity.personal;
+  const company = companySelected ? activity.company : null;
+  const feed = company ?? personal;
+  const rows = (company ? companyRows(company) : personalStats).filter(([,value]) => value != null);
   const repo = personal?.activeRepo;
   return (
     <aside aria-label="Git Activity" className="mt-9 min-w-0 rounded-xl border border-line bg-white/[.02] p-4 compact:p-6">
@@ -59,7 +59,6 @@ export default function GithubActivity() {
         <div role="group" aria-label="Activity account" className="flex rounded-lg border border-line bg-black/20 p-1">
           {["Personal", "Company"].map((label, index) => (
             <button key={label} type="button" aria-pressed={companySelected === (index === 1)}
-              disabled={index === 1 && !activity?.company}
               onClick={() => setCompanySelected(index === 1)}
               className="rounded-md px-4 py-2 text-sm font-semibold text-muted transition-colors hover:text-ink disabled:opacity-40 aria-pressed:bg-accent/15 aria-pressed:text-accent">
               {label}
@@ -67,13 +66,12 @@ export default function GithubActivity() {
           ))}
         </div>
       </header>
-      {feed ? <>
         <div className="mt-4 flex items-center gap-3">
           <a href={feed.profileUrl || profile.github} target="_blank" rel="noopener noreferrer"
-            className="flex items-center gap-3 font-semibold transition-colors hover:text-accent">
+            className="flex flex-wrap items-center gap-2 font-semibold transition-colors hover:text-accent">
             {feed.avatarUrl && <img src={feed.avatarUrl} alt="" width={44} height={44}
               className="size-11 rounded-full border border-line object-cover" />}
-            @{feed.username}
+            {feed.name && <span>{feed.name}</span>}<span className="text-sm text-muted">@{feed.username}</span>
           </a>
           <span className="text-xs text-muted">{company ? "GitLab" : "GitHub"}{feed.stale && " (cached)"}</span>
         </div>
@@ -111,8 +109,6 @@ export default function GithubActivity() {
             {expanded && <ActivityCalendar key={feed.profileUrl} feed={feed} />}
           </div>
         </>}
-      </> : <p className="mt-3 text-sm text-muted">{isError ? apiError(error, "Activity temporarily unavailable.").message :
-        !activity || activity.refreshing ? "Loading activity..." : companySelected ? "Company activity unavailable." : "Personal activity unavailable."}</p>}
     </aside>
   );
 }
